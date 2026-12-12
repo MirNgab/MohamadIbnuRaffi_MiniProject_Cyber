@@ -74,9 +74,10 @@ Sebuah Insecure Direct Object Reference, aplikasi mengambil parameter `userId` l
 4. Ubah angka tersebut menjadi 1 dan lihat data Asset Allocation user Admin
 
 ### 4. Bukti Eksploitasi (Proof of Concept / PoC)
-> Pastikan gambar bukti sudah diunggah ke dalam folder `assets/` dan nama filenya sama persis (termasuk huruf besar dan kecil).
 
-![Bukti Eksploitasi Temuan 1]
+![Proof of Concept 1](assets/poc%202.1.png)
+
+![Proof of Concept 1](assets/poc%202.2.png)
 
 ### 5. Dampak (Impact)
 Pengguna biasa yang sudah login dapat dengan mudah mengganti angka ID pada URL seperti `.../allocations/2` menjadi `.../allocations/1` atau `.../allocations/3` untuk mengintip dan mengakses data alkoasi aset milik pengguna lain secara tidak sah.
