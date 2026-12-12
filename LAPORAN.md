@@ -24,7 +24,7 @@
 * **Endpoint / Lokasi:** `POST /contributions`
 
 ### 2. Deskripsi
-Ini adalah kerentanan Server Side JavaScript Injection. Ini terjadi dikarenakan aplikasi menggunakan fungsi bawaan JavaScript `eval()` secara langsung untuk memparsing input mentah dari pengguna tanpa sanitasi atau validasi tipe data sehingga membiarkan penyerang bisa memasukkan Remote Code Execution (RCE).
+Ini adalah kerentanan Server Side JavaScript Injection, aplikasi menggunakan fungsi bawaan JavaScript `eval()` secara langsung untuk memparsing input mentah dari pengguna tanpa sanitasi atau validasi tipe data.
 
 ### 3. Langkah Reproduksi (Steps to Reproduce)
 1. Login ke aplikasi OWASP NodeGoat menggunakan akun pengguna standar.
@@ -43,13 +43,15 @@ Ini adalah kerentanan Server Side JavaScript Injection. Ini terjadi dikarenakan 
 ![Bukti Eksploitasi Temuan 1]
 
 ### 5. Dampak (Impact)
-[Jelaskan risiko yang dapat terjadi apabila kerentanan ini dieksploitasi oleh penyerang, misalnya pencurian sesi, akses data pengguna lain, atau eksekusi kode.]
+Fungsi `eval()` mengeksekusi string apa pun yang diterimanya sebagai kode JavaScript di server side. Jika penyerang mengirimkan payload berisikan kode berbahaya seperti `process.exit()` untuk Denial of Service atau `require('child_process').exec(...)` untuk RCE, server Node.js akan menjalankan perintah tersebut dengan hak akses aplikasi.
 
 ### 6. Rekomendasi Perbaikan (Remediation)
-[Jelaskan langkah mitigasi yang disarankan. Sertakan contoh perbaikan kode pada Node.js/Express jika memungkinkan.]
+Bisa dimitigasi dengan mengganti `eval()` dengan fungsi konversi tipe data yang lebih aman dan spesifik seperti `parseInt()` atau `parseFloat()` sehingga input hanya diproses sebagai nilai numerik dan tidak pernah dieksekusi sebagai kode.
 
 ```javascript
-// Contoh potongan kode perbaikan (opsional namun direkomendasikan)
+const preTax = parseInt(req.body.preTax);
+const afterTax = parseInt(req.body.afterTax);
+const roth = parseInt(req.body.roth);
 ```
 
 ---
@@ -82,10 +84,12 @@ Ini adalah kerentanan Server Side JavaScript Injection. Ini terjadi dikarenakan 
 [Jelaskan risiko yang dapat terjadi apabila kerentanan ini dieksploitasi oleh penyerang, misalnya pencurian sesi, akses data pengguna lain, atau eksekusi kode.]
 
 ### 6. Rekomendasi Perbaikan (Remediation)
-[Jelaskan langkah mitigasi yang disarankan. Sertakan contoh perbaikan kode pada Node.js/Express jika memungkinkan.]
+Bisa dimitigasi dengan mengganti `eval()` dengan fungsi konversi tipe data yang lebih aman dan spesifik seperti `parseInt()` atau `parseFloat()` sehingga input hanya diproses sebagai nilai numerik dan tidak pernah dieksekusi sebagai kode.
 
 ```javascript
-// Contoh potongan kode perbaikan (opsional namun direkomendasikan)
+const preTax = parseInt(req.body.preTax);
+const afterTax = parseInt(req.body.afterTax);
+const roth = parseInt(req.body.roth);
 ```
 
 ---
