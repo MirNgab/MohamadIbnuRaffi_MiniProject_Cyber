@@ -12,7 +12,7 @@
 | No | Judul Kerentanan | Kategori OWASP | Severity | Endpoint / Fitur Terdampak |
 | :---: | :--- | :--- | :---: | :--- |
 | 1 | Server Side JavaScript Injection pada halaman Contributions | A05:2025 - Injection | High | `POST /contributions` |
-| 2 | IDOR pada halaman Allocations | A01:2025 - Insecure Direct Object Reference | Medium | `GET /allocations/:userId` |
+| 2 | IDOR pada halaman Allocations | A01:2025 - Broken Access Control | Medium | `GET /allocations/:userId` |
 | 3 | NoSQL Injection dalam operator MongoDB | A05:2025 - Injection | High | `GET /allocations/:userId?threshold=` |
 
 ---
