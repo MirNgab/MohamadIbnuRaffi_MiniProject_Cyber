@@ -109,14 +109,13 @@ Sebuah Server Side JavaScript Injection, aplikasi menyisipkan nilai mentah `thre
 6. Amati hasilnya, aplikasi akan menampilkan seluruh data alokasi milik semua pengguna di database
 
 ### 4. Bukti Eksploitasi (Proof of Concept / PoC)
-> Pastikan gambar bukti sudah diunggah ke dalam folder `assets/` dan nama filenya sama persis (termasuk huruf besar dan kecil).
 
-![Proof of Concept 1](assets/poc 3.1.png) 
+![Proof of Concept 1](assets/poc%203.1.png) 
 
-![Proof of Concept 2](assets/poc 3.2.png) 
+![Proof of Concept 2](assets/poc%203.2.png) 
 
-### 5. Dampak (Impact)S
-Bisa terjadi kebocoran seluruh data dalam database serta lumpuhnya layanan aplikasi akibat seranagan Denial of Service akbiat eksekusi infinite loop yang mengabiskan kapasitas CPU database. 
+### 5. Dampak (Impact)
+Bisa terjadi kebocoran seluruh data dalam database serta lumpuhnya layanan aplikasi akibat seraangan Denial of Service akbiat eksekusi infinite loop yang mengabiskan kapasitas CPU database. 
 
 ### 6. Rekomendasi Perbaikan (Remediation)
 Konversi input menjadi angka terlebih dahulu menggunakan `parseInt(threshold, 10)` dan vaidasi rentang nilainya sebelum memasukkannya ke dalam query
