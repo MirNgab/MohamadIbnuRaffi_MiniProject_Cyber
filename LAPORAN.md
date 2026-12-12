@@ -36,7 +36,7 @@ Ini adalah kerentanan Server Side JavaScript Injection, aplikasi menggunakan fun
    res.end(require('fs').readdirSync('.').toString())
    ```
     
-4. Klik enter dan amati respons aplikasi yang muncul.
+4. Klik enter dan daftar file di direktori kerja saat ini akan muncul
 
 ### 4. Bukti Eksploitasi (Proof of Concept / PoC)
 > Pastikan gambar bukti sudah diunggah ke dalam folder `assets/` dan nama filenya sama persis (termasuk huruf besar dan kecil).
