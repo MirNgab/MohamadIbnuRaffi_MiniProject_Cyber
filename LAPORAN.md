@@ -39,9 +39,10 @@ Ini adalah kerentanan Server Side JavaScript Injection, aplikasi menggunakan fun
 4. Klik enter dan daftar file di direktori kerja saat ini akan muncul
 
 ### 4. Bukti Eksploitasi (Proof of Concept / PoC)
-> Pastikan gambar bukti sudah diunggah ke dalam folder `assets/` dan nama filenya sama persis (termasuk huruf besar dan kecil).
 
-![Bukti Eksploitasi Temuan 1]
+![Proof of Concept 1](assets/poc%201.1.png)
+
+![Proof of Concept 2](assets/poc%201.2.png)
 
 ### 5. Dampak (Impact)
 Fungsi `eval()` mengeksekusi string apa pun yang diterimanya sebagai kode JavaScript di server side. Jika penyerang mengirimkan payload berisikan kode berbahaya seperti `process.exit()` untuk Denial of Service atau `require('child_process').exec(...)` untuk RCE, server Node.js akan menjalankan perintah tersebut dengan hak akses aplikasi.
