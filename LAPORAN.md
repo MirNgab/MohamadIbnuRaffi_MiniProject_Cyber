@@ -111,9 +111,11 @@ Sebuah Server Side JavaScript Injection, aplikasi menyisipkan nilai mentah `thre
 ### 4. Bukti Eksploitasi (Proof of Concept / PoC)
 > Pastikan gambar bukti sudah diunggah ke dalam folder `assets/` dan nama filenya sama persis (termasuk huruf besar dan kecil).
 
-![Bukti Eksploitasi Temuan 1]
+![Proof of Concept 1](assets/poc 3.1.png) 
 
-### 5. Dampak (Impact)
+![Proof of Concept 2](assets/poc 3.2.png) 
+
+### 5. Dampak (Impact)S
 Bisa terjadi kebocoran seluruh data dalam database serta lumpuhnya layanan aplikasi akibat seranagan Denial of Service akbiat eksekusi infinite loop yang mengabiskan kapasitas CPU database. 
 
 ### 6. Rekomendasi Perbaikan (Remediation)
